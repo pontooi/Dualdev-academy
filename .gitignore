@@ -1,0 +1,31 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# node_modules/
+node_modules/
+
+# .env.local
+.env.local
+
+# .env.*.local
+.env.*.local
+
+# debug.log
+debug.log
+
+# Runtime cache
+/.DS_Store
+/.cache/
+
+# Production builds
+/dist/
+/build/
+
+# Dependency YAML/Lock
+/yarn.lock
+/package-lock.json
+
+# Vercel
+/.vercel
+
+# Environment variables (unused)
+/.env.example

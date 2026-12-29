@@ -1,0 +1,174 @@
+/* ==========================================================================
+   CodeMirror editor, completion popup and key hints
+   ========================================================================== */
+
+.code-editor {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  color: var(--ed-text);
+  background: var(--ed-bg);
+  text-align: left;
+}
+
+.code-editor .cm-editor {
+  background: var(--ed-bg);
+}
+
+.code-editor .cm-editor.cm-focused {
+  outline: none;
+}
+
+/* Visible keyboard focus without shifting layout */
+.code-editor:focus-within {
+  outline: 2px solid var(--accent-bright);
+  outline-offset: -2px;
+}
+
+.code-editor[aria-readonly='true'],
+.code-editor .cm-content[aria-readonly='true'] {
+  caret-color: transparent;
+}
+
+/* Completion popup (VS Code–like list) */
+.code-editor .cm-tooltip.cm-tooltip-autocomplete {
+  z-index: 30;
+  margin-top: 2px;
+  animation: completion-in 0.1s ease both;
+}
+
+.code-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+  scrollbar-width: thin;
+  scrollbar-color: #34343d transparent;
+}
+
+.code-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+  cursor: pointer;
+  color: var(--ed-text);
+}
+
+.code-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] {
+  color: var(--ed-popup-selected-text);
+}
+
+.code-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li[aria-selected] .cm-completionDetail {
+  color: rgba(255, 255, 255, 0.86);
+  opacity: 1;
+}
+
+.code-editor .cm-completionDetail {
+  color: var(--syn-comment);
+  font-family: var(--font-sans);
+}
+
+.code-editor .cm-completionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  height: 1.25em;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1;
+  color: var(--syn-function);
+  opacity: 0.95;
+}
+
+.code-editor .cm-completionIcon-keyword::after { content: 'k'; }
+.code-editor .cm-completionIcon-function::after { content: 'ƒ'; color: var(--syn-function); }
+.code-editor .cm-completionIcon-property::after { content: 'p'; color: var(--syn-type); }
+.code-editor .cm-completionIcon-class::after { content: 'C'; color: var(--syn-type); }
+.code-editor .cm-completionIcon-constant::after { content: 'c'; color: var(--syn-number); }
+.code-editor .cm-completionIcon-snippet::after { content: 's'; color: var(--syn-string); }
+.code-editor .cm-completionIcon-text::after { content: 't'; color: var(--syn-property); }
+.code-editor .cm-completionIcon-variable::after { content: 'v'; color: var(--syn-property); }
+.code-editor .cm-completionIcon-type::after { content: 'T'; color: var(--syn-type); }
+.code-editor .cm-completionIcon-namespace::after { content: 'n'; color: var(--syn-meta); }
+.code-editor .cm-completionIcon-enum::after { content: 'e'; color: var(--syn-type); }
+
+@keyframes completion-in {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Panels (search with Ctrl+F) keep the dark theme */
+.code-editor .cm-panels-bottom {
+  border-top: 1px solid var(--ed-border);
+}
+
+.code-editor .cm-search input,
+.code-editor .cm-search button,
+.code-editor .cm-search label {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+}
+
+.code-editor .cm-textfield {
+  color: var(--ed-text);
+  background: var(--ed-bg);
+  border: 1px solid var(--ed-popup-border);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.45rem;
+}
+
+.code-editor .cm-button {
+  color: var(--ed-text);
+  background: var(--dark-3);
+  background-image: none;
+  border: 1px solid var(--ed-popup-border);
+  border-radius: 0.4rem;
+  padding: 0.2rem 0.55rem;
+}
+
+/* Key hints in panels */
+.kbd-hint {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.kbd-hint kbd {
+  font-size: 0.68rem;
+}
+
+/* Editors embedded in light cards keep rounded corners */
+.code-block-editor,
+.exercise-editor-box,
+.solution-code .code-editor,
+.playground-editor-box {
+  overflow: hidden;
+  background: var(--ed-bg);
+  border-radius: 0.85rem;
+}
+
+.code-block-editor {
+  border: 1px solid #232329;
+}
+
+.exercise-editor-box {
+  border: 1px solid #232329;
+}
+
+.solution-code .code-editor {
+  border: 1px solid #232329;
+}
+
+/* Read-only lesson examples: slightly calmer gutter */
+.code-block-editor .cm-activeLine,
+.code-block-editor .cm-activeLineGutter {
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .code-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+    min-width: 200px;
+    max-width: min(78vw, 300px);
+  }
+
+  .code-editor .cm-completionDetail {
+    display: none;
+  }
+}
