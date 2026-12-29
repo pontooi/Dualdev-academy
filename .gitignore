@@ -29,3 +29,6 @@ debug.log
 
 # Environment variables (unused)
 /.env.example
+
+# Google OAuth client secrets
+/client_secret_*.json
