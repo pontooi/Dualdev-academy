@@ -16,9 +16,9 @@ debug.log
 /.DS_Store
 /.cache/
 
-# Production builds
-/dist/
-/build/
+# Production builds (para GitHub Pages)
+# /dist/
+# /build/
 
 # Dependency YAML/Lock
 /yarn.lock

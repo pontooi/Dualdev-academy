@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0d" />
+    <meta
+      name="description"
+      content="DualDev Academy: aprenda programação em português com 13 trilhas, 39 aulas, 130 exercícios com correção automática, playground ao vivo e progresso salvo no seu navegador."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0d0f'/%3E%3Cpath d='M12.2 8.5 7.4 23.5h3.4l4.8-15h-3.4Zm9.2 0-4.8 15h3.4l4.8-15h-3.4Z' fill='%23ff6b6b'/%3E%3C/svg%3E"
+    />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('dd_theme_v1');
+          if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          }
+          document.documentElement.dataset.theme = t;
+          document.documentElement.style.colorScheme = t;
+        } catch (e) {}
+      })();
+    </script>
+    <title>DualDev Academy — aprenda programação em português</title>
+    <script type="module" crossorigin src="/assets/index-BpjCUUVZ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-97UW8JQO.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: sans-serif">
+        A DualDev Academy precisa de JavaScript para funcionar. Ative o JavaScript no seu navegador e recarregue a página.
+      </p>
+    </noscript>
+  </body>
+</html>
