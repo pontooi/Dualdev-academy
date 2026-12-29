@@ -112,7 +112,9 @@ export function saveConsent(consent) {
 }
 
 export function loadFontScale() {
-  const value = Number(localStorage.getItem(KEYS.fontScale));
+  const raw = localStorage.getItem(KEYS.fontScale);
+  if (raw === null || raw.trim() === '') return 1;
+  const value = Number(raw);
   if (!Number.isFinite(value)) return 1;
   return Math.min(FONT_SCALE_MAX, Math.max(FONT_SCALE_MIN, value));
 }

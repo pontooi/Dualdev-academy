@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLearn } from '../state/LearnContext.jsx';
 import { TRACKS, CATEGORIES } from '../data/tracks/index.js';
 import { Icon } from '../components/Icon.jsx';
@@ -87,6 +87,9 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
   const catalogRef = useRef(null);
   const howRef = useRef(null);
   const playgroundRef = useRef(null);
+  const demoRef = useRef(null);
+  const demoVideoRef = useRef(null);
+  const [demoStarted, setDemoStarted] = useState(false);
 
   useEffect(() => {
     if (requireAuth) {
@@ -102,6 +105,11 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
   };
 
   const scrollTo = (ref) => ref.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  const startDemo = () => {
+    setDemoStarted(true);
+    demoVideoRef.current?.play().catch(() => {});
+  };
 
   return (
     <div className="landing">
@@ -124,6 +132,7 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
             <BrandWord />
           </a>
           <nav className="landing-nav" aria-label="Navegação da página inicial">
+            <button type="button" className="nav-link" onClick={() => scrollTo(demoRef)}>Demonstração</button>
             <button type="button" className="nav-link" onClick={() => scrollTo(catalogRef)}>Trilhas</button>
             <button type="button" className="nav-link" onClick={() => scrollTo(howRef)}>Como funciona</button>
             <button type="button" className="nav-link" onClick={() => scrollTo(playgroundRef)}>Playground</button>
@@ -156,8 +165,9 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
                   Começar agora
                   <Icon name="ArrowRight" size={18} />
                 </button>
-                <button type="button" className="btn btn-secondary btn-lg" onClick={() => scrollTo(catalogRef)}>
-                  Explorar as trilhas
+                <button type="button" className="btn btn-secondary btn-lg" onClick={() => scrollTo(demoRef)}>
+                  <Icon name="Play" size={18} />
+                  Ver demonstração
                 </button>
               </div>
               <ul className="hero-facts" aria-label="Destaques da plataforma">
@@ -172,6 +182,58 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
                 <Icon name="Sparkles" size={15} /> Autocomplete com <kbd>Tab</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd> e <kbd>Ctrl</kbd>+<kbd>Espaço</kbd>.
               </p>
             </div>
+          </div>
+        </section>
+
+        <section className="demo" ref={demoRef} aria-labelledby="demo-title">
+          <div className="section-inner">
+            <div className="section-head demo-head">
+              <p className="eyebrow">Demonstração</p>
+              <h2 id="demo-title">Veja o DualDev Academy em ação.</h2>
+              <p className="section-lead">
+                Um tour de 1 minuto pelas trilhas, aulas, playground, progresso e configurações — incluindo os temas e as fontes que
+                mudam todo o site.
+              </p>
+            </div>
+            <div className="demo-stage">
+              <div className="demo-frame">
+                <div className="demo-chrome" aria-hidden="true">
+                  <span className="demo-dots"><i /><i /><i /></span>
+                  <span className="demo-url">pontooi.github.io/Dualdev-academy</span>
+                  <span className="demo-badge">Tour em vídeo · 1 min</span>
+                </div>
+                <div className="demo-screen">
+                  <video
+                    ref={demoVideoRef}
+                    aria-label="Demonstração em vídeo do DualDev Academy"
+                    controls={demoStarted}
+                    preload="none"
+                    playsInline
+                    poster={`${import.meta.env.BASE_URL}media/demo-poster.jpg`}
+                    onPlay={() => setDemoStarted(true)}
+                  >
+                    <source src={`${import.meta.env.BASE_URL}media/demo.mp4`} type="video/mp4" />
+                    Seu navegador não suporta vídeo HTML5.{' '}
+                    <a href={`${import.meta.env.BASE_URL}media/demo.mp4`}>Baixe a demonstração em vídeo</a>.
+                  </video>
+                  {!demoStarted ? (
+                    <button type="button" className="demo-play" onClick={startDemo}>
+                      <span className="demo-play-icon"><Icon name="Play" size={30} /></span>
+                      <span className="demo-play-copy">
+                        <strong>Assistir à demonstração</strong>
+                        <small>1 minuto · do login às configurações</small>
+                      </span>
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+            </div>
+            <ul className="demo-facts" aria-label="Destaques mostrados na demonstração">
+              <li><Icon name="Library" size={16} /> 13 trilhas e 65 aulas</li>
+              <li><Icon name="Terminal" size={16} /> Playground com execução real</li>
+              <li><Icon name="Palette" size={16} /> 12 temas prontos</li>
+              <li><Icon name="Type" size={16} /> 5 estilos de fonte</li>
+            </ul>
           </div>
         </section>
 
@@ -290,6 +352,7 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
             <p>Feito para aprender programação em português, com os dados guardados no seu navegador.</p>
           </div>
           <nav className="footer-links" aria-label="Links do rodapé">
+            <button type="button" onClick={() => scrollTo(demoRef)}>Demonstração</button>
             <button type="button" onClick={() => scrollTo(catalogRef)}>Trilhas</button>
             <button type="button" onClick={() => scrollTo(howRef)}>Como funciona</button>
             <button type="button" onClick={() => scrollTo(playgroundRef)}>Playground</button>
