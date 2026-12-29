@@ -10,18 +10,20 @@ import { Icon } from '../components/Icon.jsx';
 import { useToast } from '../components/Toast.jsx';
 
 const STORAGE_ROWS = [
-  { key: KEYS.session, what: 'Nome, e-mail, foto e identificador do perfil conectado (Google ou modo demonstração).', why: 'Manter você conectado neste navegador.', life: 'Até você sair da conta.' },
+  { key: KEYS.session, what: 'Nome, e-mail, foto (do Google ou escolhida no perfil) e identificador do perfil conectado (Google ou modo demonstração).', why: 'Manter você conectado neste navegador.', life: 'Até você sair da conta.' },
   { key: 'dd_progress_v1:<uid>', what: 'XP, aulas concluídas, respostas e acertos dos exercícios, rascunhos, missões, conquistas e estatísticas locais.', why: 'Registrar seu aprendizado e calcular níveis, missões e conquistas.', life: 'Até você apagar seus dados.' },
   { key: 'dd_telemetry_v1:<uid>', what: 'Registro local de eventos de uso (aulas, exercícios, playground, snippets, preferências).', why: 'Ajudar você a revisar sua própria atividade. Só é gravado com o seu consentimento.', life: 'Até você apagar ou desligar a telemetria.' },
   { key: KEYS.consent, what: 'Sua escolha sobre telemetria e a data/hora da decisão.', why: 'Respeitar e lembrar sua preferência.', life: 'Até você apagar seus dados.' },
   { key: KEYS.fontScale, what: 'Percentual de tamanho das letras escolhido.', why: 'Manter a acessibilidade visual entre visitas.', life: 'Até você apagar seus dados.' },
+  { key: KEYS.theme, what: 'Preset de cores escolhido para o site.', why: 'Manter o tema visual entre visitas.', life: 'Até você apagar seus dados.' },
+  { key: KEYS.fontStyle, what: 'Estilo de fonte escolhido para o site.', why: 'Manter a tipografia entre visitas.', life: 'Até você apagar seus dados.' },
   { key: KEYS.playground, what: 'Rascunhos de código do playground, por linguagem.', why: 'Não perder o que você estava testando.', life: 'Até você apagar seus dados.' },
 ];
 
 const RIGHTS = [
   { icon: 'Eye', title: 'Confirmação e acesso', text: 'Tudo o que está guardado aparece nesta página e no seu painel; você pode inspecionar as chaves no DevTools do navegador.' },
   { icon: 'Download', title: 'Portabilidade', text: 'Exporte a telemetria local em JSON e importe em outro navegador ou perfil para continuar a análise.' },
-  { icon: 'RefreshCw', title: 'Correção e atualização', text: 'Refaça exercícios, altere preferências de fonte e telemetria ou sobrescreva rascunhos a qualquer momento.' },
+  { icon: 'RefreshCw', title: 'Correção e atualização', text: 'Refaça exercícios, altere preferências de nome, tema, fonte e telemetria ou sobrescreva rascunhos a qualquer momento.' },
   { icon: 'Trash2', title: 'Eliminação', text: 'O botão “Apagar todos os dados locais” remove de uma vez login, progresso, telemetria, preferências e rascunhos deste navegador.' },
   { icon: 'Settings', title: 'Revogação do consentimento', text: 'Desligue a telemetria quando quiser; a gravação de novos eventos para imediatamente, sem afetar o uso das trilhas.' },
   { icon: 'ShieldCheck', title: 'Não discriminação', text: 'Recusar a telemetria não bloqueia nenhuma aula, exercício, conquista ou recurso do playground.' },
@@ -124,7 +126,7 @@ export function Privacy() {
       <section className="panel" aria-labelledby="storage-title">
         <div className="panel-head">
           <h2 id="storage-title">O que fica salvo neste navegador</h2>
-          <span className="chip chip-muted">6 tipos de registro</span>
+          <span className="chip chip-muted">8 tipos de registro</span>
         </div>
         <div className="table-wrap">
           <table className="data-table">
@@ -272,7 +274,7 @@ export function Privacy() {
         <div className="danger-zone">
           <div>
             <h3>Apagar todos os dados locais</h3>
-            <p>Remove login, progresso, telemetria, preferência de fonte, consentimento e rascunhos do playground neste navegador. A ação é imediata e irreversível.</p>
+            <p>Remove login, progresso, telemetria, preferências de tema/fonte, consentimento e rascunhos do playground neste navegador. A ação é imediata e irreversível.</p>
           </div>
           <button type="button" className="btn btn-danger" onClick={() => setConfirmOpen(true)}>
             <Icon name="Trash2" size={16} /> Apagar todos os dados locais

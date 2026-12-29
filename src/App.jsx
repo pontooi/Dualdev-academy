@@ -18,9 +18,10 @@ import { ExercisePage } from './pages/ExercisePage.jsx';
 import { Playground } from './pages/Playground.jsx';
 import { Snippets } from './pages/Snippets.jsx';
 import { ProgressPage } from './pages/ProgressPage.jsx';
+import { SettingsPage } from './pages/SettingsPage.jsx';
 import { Privacy } from './pages/Privacy.jsx';
 
-const PROTECTED_SECTIONS = new Set(['painel', 'trilhas', 'trilha', 'aula', 'exercicio', 'playground', 'snippets', 'progresso']);
+const PROTECTED_SECTIONS = new Set(['painel', 'trilhas', 'trilha', 'aula', 'exercicio', 'playground', 'snippets', 'progresso', 'configuracoes']);
 
 function NotFound({ user }) {
   return (
@@ -141,6 +142,9 @@ function RouteContent() {
         break;
       case 'progresso':
         page = <ProgressPage />;
+        break;
+      case 'configuracoes':
+        page = <SettingsPage />;
         break;
       default:
         page = <NotFound user={user} />;

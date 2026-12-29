@@ -38,6 +38,7 @@ const NAV_ITEMS = [
   { path: '/playground', label: 'Playground', icon: 'Terminal' },
   { path: '/snippets', label: 'Snippets', icon: 'Braces' },
   { path: '/progresso', label: 'Progresso', icon: 'ChartBar' },
+  { path: '/configuracoes', label: 'Configurações', icon: 'Settings' },
   { path: '/privacidade', label: 'Privacidade', icon: 'ShieldCheck' },
 ];
 
@@ -50,6 +51,7 @@ const TITLES = {
   playground: 'Playground',
   snippets: 'Snippets',
   progresso: 'Progresso',
+  configuracoes: 'Configurações',
   privacidade: 'Privacidade e dados',
 };
 

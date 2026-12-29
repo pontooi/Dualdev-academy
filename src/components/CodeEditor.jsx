@@ -70,7 +70,7 @@ const editorTheme = EditorView.theme({
   },
   '&.cm-focused': { outline: 'none' },
   '.cm-scroller': {
-    fontFamily: '"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace',
+    fontFamily: 'var(--font-mono)',
     lineHeight: '1.65',
     overflow: 'auto',
   },
@@ -106,7 +106,7 @@ const editorTheme = EditorView.theme({
     overflow: 'hidden',
   },
   '.cm-tooltip.cm-tooltip-autocomplete > ul': {
-    fontFamily: '"IBM Plex Mono", ui-monospace, monospace',
+    fontFamily: 'var(--font-mono)',
     fontSize: '0.84rem',
     maxHeight: '15.5em',
     minWidth: '260px',

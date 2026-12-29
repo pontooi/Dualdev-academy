@@ -128,6 +128,39 @@ export function LearnProvider({ children }) {
     notify('Você saiu. Seu progresso continua salvo neste navegador.', 'info');
   }, [notify]);
 
+  const updateName = useCallback((rawName) => {
+    const current = userRef.current;
+    if (!current) return { ok: false, error: 'Entre na sua conta para alterar o nome.' };
+    const name = String(rawName ?? '').replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!name) return { ok: false, error: 'Digite um nome para salvar.' };
+    if (name === current.name) return { ok: true, name };
+    const updated = { ...current, name };
+    saveSession(updated);
+    userRef.current = updated;
+    setUser(updated);
+    track('preferences.name', { length: name.length });
+    notify('Nome atualizado.', 'ok');
+    return { ok: true, name };
+  }, [notify, track]);
+
+  const updateAvatar = useCallback((picture) => {
+    const current = userRef.current;
+    if (!current) return { ok: false, error: 'Entre na sua conta para alterar a foto.' };
+    const nextPicture = picture ? String(picture) : null;
+    if (nextPicture && !/^data:image\/(png|jpeg|webp);base64,/.test(nextPicture)) {
+      return { ok: false, error: 'Formato de imagem inválido.' };
+    }
+    const updated = { ...current, picture: nextPicture };
+    if (!saveSession(updated)) {
+      return { ok: false, error: 'Não foi possível salvar a foto neste navegador. Ela pode ser grande demais.' };
+    }
+    userRef.current = updated;
+    setUser(updated);
+    track('preferences.avatar', { custom: Boolean(nextPicture) });
+    notify(nextPicture ? 'Foto do perfil atualizada.' : 'Foto do perfil removida.', 'ok');
+    return { ok: true };
+  }, [notify, track]);
+
   const selectTrack = useCallback((trackId) => {
     if (!TRACK_BY_ID[trackId]) return;
     commit((p) => (p.selectedTrack === trackId ? p : { ...p, selectedTrack: trackId }), { silent: true, raw: true });
@@ -288,11 +321,11 @@ export function LearnProvider({ children }) {
   const value = useMemo(() => ({
     user, progress, consent, fontScale, auth,
     today: dateKey(),
-    openAuth, closeAuth, signIn, signOut, track,
+    openAuth, closeAuth, signIn, signOut, track, updateName, updateAvatar,
     selectTrack, completeLesson, saveDraft, submitExercise, recordPlaygroundRun, recordSnippetCopy, claimMission,
     chooseConsent, changeFontScale, eraseEverything,
   }), [
-    user, progress, consent, fontScale, auth, openAuth, closeAuth, signIn, signOut, track, selectTrack, completeLesson,
+    user, progress, consent, fontScale, auth, openAuth, closeAuth, signIn, signOut, track, updateName, updateAvatar, selectTrack, completeLesson,
     saveDraft, submitExercise, recordPlaygroundRun, recordSnippetCopy, claimMission, chooseConsent, changeFontScale, eraseEverything,
   ]);
 

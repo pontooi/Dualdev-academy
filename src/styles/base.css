@@ -21,17 +21,20 @@
   --accent-soft: #fdecec;
   --accent-line: #f3c4c4;
   --accent-bright: #ff6b6b;
+  --accent-contrast: #ffffff;
   --focus: #c81e1e;
   --focus-dark: #ffb4b4;
   --success: #157f3b;
   --success-soft: #e7f5ec;
   --success-line: #b8dfc6;
+  --success-contrast: #ffffff;
   --warn: #8a5a00;
   --warn-soft: #fdf3dc;
   --warn-line: #ecd6a4;
   --danger: #b3261e;
   --danger-soft: #fdeceb;
   --danger-line: #f0c2be;
+  --danger-contrast: #ffffff;
 
   /* Dark surfaces */
   --dark: #0b0b0d;
@@ -217,7 +220,7 @@ samp {
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-contrast);
 }
 
 :focus-visible {
@@ -304,7 +307,7 @@ samp {
 }
 
 .eyebrow-light {
-  color: #ffb4b4;
+  color: var(--accent-bright);
 }
 
 .eyebrow-light::before {
@@ -405,9 +408,9 @@ kbd {
 
 .btn-primary {
   --btn-bg: var(--accent);
-  --btn-fg: #ffffff;
+  --btn-fg: var(--accent-contrast);
   --btn-border: var(--accent);
-  box-shadow: 0 10px 22px -14px rgba(200, 30, 30, 0.55);
+  box-shadow: 0 10px 22px -14px color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 .btn-primary:hover {
@@ -459,13 +462,13 @@ kbd {
 
 .btn-success {
   --btn-bg: var(--success);
-  --btn-fg: #ffffff;
+  --btn-fg: var(--success-contrast);
   --btn-border: var(--success);
 }
 
 .btn-danger {
   --btn-bg: var(--danger);
-  --btn-fg: #ffffff;
+  --btn-fg: var(--danger-contrast);
   --btn-border: var(--danger);
 }
 
@@ -727,7 +730,7 @@ kbd {
   overflow: hidden;
   font-size: 0.76rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--accent-contrast);
   background: var(--accent);
   border-radius: 50%;
 }
@@ -877,8 +880,8 @@ kbd {
   font-size: 0.86rem;
   line-height: 1.45;
   color: #ffffff;
-  background: #0d0d0f;
-  border: 1px solid #2a2a31;
+  background: var(--dark-2);
+  border: 1px solid var(--dark-line);
   border-left: 4px solid var(--accent-bright);
   border-radius: 0.75rem;
   box-shadow: var(--shadow-pop);

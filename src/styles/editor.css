@@ -145,15 +145,15 @@
 }
 
 .code-block-editor {
-  border: 1px solid #232329;
+  border: 1px solid var(--ed-border);
 }
 
 .exercise-editor-box {
-  border: 1px solid #232329;
+  border: 1px solid var(--ed-border);
 }
 
 .solution-code .code-editor {
-  border: 1px solid #232329;
+  border: 1px solid var(--ed-border);
 }
 
 /* Read-only lesson examples: slightly calmer gutter */

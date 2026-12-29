@@ -32,7 +32,7 @@ export function ProgressPage() {
 
   const cards = [
     { label: 'XP total', value: progress.xp, note: `Nível ${level.level} · ${level.title}`, icon: 'Zap' },
-    { label: 'Aulas concluídas', value: `${summary.lessons}/${TRACKS.reduce((sum, t) => sum + t.lessons.length, 0)}`, note: '3 por trilha', icon: 'BookOpenCheck' },
+    { label: 'Aulas concluídas', value: `${summary.lessons}/${TRACKS.reduce((sum, t) => sum + t.lessons.length, 0)}`, note: '5 por trilha', icon: 'BookOpenCheck' },
     { label: 'Exercícios corretos', value: `${summary.solved}/${TRACKS.reduce((sum, t) => sum + t.exercises.length, 0)}`, note: '20 por trilha', icon: 'ListChecks' },
     { label: 'Sequência atual', value: `${summary.streak} ${summary.streak === 1 ? 'dia' : 'dias'}`, note: `Melhor: ${summary.bestStreak}`, icon: 'Flame' },
   ];

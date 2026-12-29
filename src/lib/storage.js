@@ -4,6 +4,8 @@ export const KEYS = {
   session: 'dd_session_v1',
   consent: 'dd_consent_v1',
   fontScale: 'dd_font_scale_v1',
+  fontStyle: 'dd_font_style_v1',
+  theme: 'dd_theme_v1',
   playground: 'dd_playground_v1',
   progress: (uid) => `dd_progress_v1:${uid}`,
   telemetry: (uid) => `dd_telemetry_v1:${uid}`,
@@ -26,8 +28,10 @@ function readJson(key, fallback) {
 function writeJson(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
     // Storage can be unavailable (private mode / quota). The in-memory session still works.
+    return false;
   }
 }
 
@@ -80,8 +84,13 @@ export function loadSession() {
 }
 
 export function saveSession(user) {
-  if (user) writeJson(KEYS.session, user);
-  else localStorage.removeItem(KEYS.session);
+  if (user) return writeJson(KEYS.session, user);
+  try {
+    localStorage.removeItem(KEYS.session);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function loadProgress(uid) {

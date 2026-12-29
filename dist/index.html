@@ -15,18 +15,30 @@
     <script>
       (function () {
         try {
-          var t = localStorage.getItem('dd_theme_v1');
-          if (t !== 'dark' && t !== 'light') {
-            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          var darkPresets = ['classic-dark', 'tokyo-night', 'dracula', 'catppuccin-mocha', 'nord', 'gruvbox-dark', 'matrix', 'synthwave'];
+          var lightPresets = ['classic-light', 'solarized-light', 'catppuccin-latte', 'rose-pine-dawn'];
+          var stored = localStorage.getItem('dd_theme_v1');
+          if (stored === 'dark') stored = 'classic-dark';
+          if (stored === 'light') stored = 'classic-light';
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (lightPresets.indexOf(stored) === -1 && darkPresets.indexOf(stored) === -1) {
+            stored = prefersDark ? 'classic-dark' : 'classic-light';
           }
-          document.documentElement.dataset.theme = t;
-          document.documentElement.style.colorScheme = t;
+          var mode = darkPresets.indexOf(stored) !== -1 ? 'dark' : 'light';
+          var root = document.documentElement;
+          root.dataset.theme = mode;
+          root.dataset.themePreset = stored;
+          root.style.colorScheme = mode;
+          var font = localStorage.getItem('dd_font_style_v1');
+          if (['classic', 'dotmatrix', 'pixel', 'terminal', 'mono'].indexOf(font) !== -1) {
+            root.dataset.fontStyle = font;
+          }
         } catch (e) {}
       })();
     </script>
     <title>DualDev Academy — aprenda programação em português</title>
-    <script type="module" crossorigin src="/Dualdev-academy/assets/index-DOPWIiB4.js"></script>
-    <link rel="stylesheet" crossorigin href="/Dualdev-academy/assets/index-BtnfO3qR.css">
+    <script type="module" crossorigin src="/Dualdev-academy/assets/index-BVWTsHNm.js"></script>
+    <link rel="stylesheet" crossorigin href="/Dualdev-academy/assets/index-BWVpYT3G.css">
   </head>
   <body>
     <div id="root"></div>

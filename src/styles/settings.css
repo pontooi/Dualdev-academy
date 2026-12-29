@@ -1,0 +1,344 @@
+/* ==========================================================================
+   Settings page
+   ========================================================================== */
+
+.settings-profile {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.35rem;
+}
+
+.settings-avatar-panel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 12.5rem;
+  padding: 0.85rem 0.7rem;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+}
+
+.settings-avatar {
+  width: 4.6rem;
+  height: 4.6rem;
+  font-size: 1.35rem;
+}
+
+.settings-avatar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+}
+
+.settings-avatar-actions .btn {
+  width: 100%;
+}
+
+.settings-avatar-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+  text-align: left;
+}
+
+.settings-avatar-note svg {
+  flex: none;
+  margin-top: 0.12rem;
+  color: var(--accent);
+}
+
+.settings-avatar-error {
+  align-items: flex-start;
+  font-size: 0.74rem;
+  text-align: left;
+}
+
+.settings-profile-fields {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.settings-input {
+  width: 100%;
+  max-width: 28rem;
+  padding: 0.62rem 0.8rem;
+  font-size: 0.95rem;
+  font-weight: 450;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settings-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.settings-input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.settings-input[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.settings-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.settings-hint,
+.settings-live {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+.settings-error {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.theme-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.settings-group-title {
+  margin-bottom: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.theme-grid,
+.font-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr));
+  gap: 0.75rem;
+}
+
+.theme-card,
+.font-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  width: 100%;
+  padding: 0.55rem;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.85rem;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.theme-card:hover,
+.font-card:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.theme-card.is-active,
+.font-card.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.theme-preview {
+  display: flex;
+  flex-direction: column;
+  height: 5.4rem;
+  overflow: hidden;
+  background: var(--preview-bg);
+  border: 1px solid color-mix(in srgb, var(--preview-ink) 18%, transparent);
+  border-radius: 0.55rem;
+}
+
+.theme-preview-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.24rem;
+  padding: 0.38rem 0.46rem;
+  background: var(--preview-surface);
+  border-bottom: 1px solid color-mix(in srgb, var(--preview-ink) 14%, transparent);
+}
+
+.theme-preview-bar i {
+  width: 0.35rem;
+  height: 0.35rem;
+  background: color-mix(in srgb, var(--preview-ink) 35%, transparent);
+  border-radius: 50%;
+}
+
+.theme-preview-bar i:first-child {
+  background: var(--preview-accent);
+}
+
+.theme-preview-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.55rem 0.6rem;
+}
+
+.theme-preview-line {
+  width: 78%;
+  height: 0.32rem;
+  background: color-mix(in srgb, var(--preview-ink) 38%, transparent);
+  border-radius: 999px;
+}
+
+.theme-preview-line.is-strong {
+  width: 58%;
+  background: var(--preview-ink);
+}
+
+.theme-preview-line.is-short {
+  width: 44%;
+}
+
+.theme-preview-pill {
+  width: 2rem;
+  height: 0.55rem;
+  margin-top: 0.1rem;
+  background: var(--preview-accent);
+  border-radius: 999px;
+}
+
+.theme-card-copy,
+.font-card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0 0.15rem 0.15rem;
+}
+
+.theme-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.theme-card-title strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.theme-card-copy small,
+.font-card-copy small {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.theme-card-check {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.font-card {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem;
+}
+
+.font-sample {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3.2rem;
+  height: 3.2rem;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 0.65rem;
+}
+
+.font-card-copy {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.settings-live {
+  margin-top: 0.85rem;
+}
+
+.settings-note .panel-head {
+  margin-bottom: 0.55rem;
+}
+
+.settings-note .panel-head svg {
+  color: var(--accent);
+}
+
+.settings-note p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.settings-note a {
+  color: var(--accent-strong);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .settings-profile {
+    flex-direction: column;
+  }
+
+  .settings-avatar-panel {
+    width: 100%;
+    max-width: none;
+  }
+
+  .theme-grid,
+  .font-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
