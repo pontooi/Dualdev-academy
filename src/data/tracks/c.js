@@ -198,6 +198,108 @@ export default track({
         ],
       },
     ),
+    lesson(
+      "malloc-strings-arquivos",
+      "Memória dinâmica, strings e arquivos",
+      9,
+      "Alocar e liberar memória com malloc e free, manipular strings com segurança e ler e gravar arquivos.",
+      [
+        ["Alocação dinâmica", "malloc reserva bytes no heap e devolve um ponteiro void*, ou NULL se faltar memória. Use sizeof para calcular o tamanho: int *v = malloc(3 * sizeof(int));. Sempre verifique se o retorno é NULL, inicialize os valores antes de ler e libere cada alocação com free(v) ao final."],
+        ["Strings em C", "Uma string é um array de char terminado pelo caractere nulo \\0. Por isso char nome[20] guarda até 19 letras. Use strcpy com destino grande o suficiente, strncpy com limite, strcmp para comparar e strlen para medir. Nunca use gets: não há como impedir excesso de escrita."],
+        ["Arquivos", "fopen abre um arquivo em modo \"r\", \"w\" ou \"a\" e devolve FILE*. Se o retorno for NULL, não foi possível abrir. Use fprintf para escrever, fgets para ler linhas e fclose para liberar o descritor. Trate o caminho e o retorno de todas as operações."],
+        ["Erros comuns de memória", "Escrever além do espaço alocado corrompe outros dados (buffer overflow). Liberar duas vezes o mesmo ponteiro (double free) e usar memória já liberada (dangling pointer) causam comportamentos imprevisíveis. Ferramentas como AddressSanitizer e Valgrind ajudam a detectar esses erros durante o desenvolvimento."],
+        ["Em palavras simples: quartos alugados", "malloc é alugar um quarto do tamanho pedido no hotel da memória; free é fazer o check-out. Se você guardar malas demais, invade o quarto vizinho. Uma string é uma fila de letras com uma placa final de “fim” (o \\0), e o código precisa saber onde a fila termina."],
+      ],
+      "#include <stdio.h>\n#include <stdlib.h>\n#include <string.h>\n\nint main(void) {\n    int *valores = malloc(3 * sizeof(int));\n    if (valores == NULL) {\n        printf(\"Sem memória\\n\");\n        return 1;\n    }\n\n    valores[0] = 10;\n    valores[1] = 20;\n    valores[2] = 30;\n    for (int i = 0; i < 3; i++) {\n        printf(\"%d\\n\", valores[i]);\n    }\n    free(valores);\n\n    char nome[20];\n    strcpy(nome, \"Ana\");\n    printf(\"Nome: %s (%zu letras)\\n\", nome, strlen(nome));\n\n    FILE *arquivo = fopen(\"saida.txt\", \"w\");\n    if (arquivo != NULL) {\n        fprintf(arquivo, \"Nota: %d\\n\", valores == NULL ? 0 : 30);\n        fclose(arquivo);\n    }\n    return 0;\n}",
+      "Para cada malloc deve existir exatamente um free no mesmo caminho lógico. Compile os testes com -fsanitize=address para encontrar erros de memória cedo.",
+      [{"title":"Programação em Linguagem C – Ponteiros – Introdução","channel":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=nC9myRXi65s"}],
+      {
+        objectives: [
+            "Alocar arrays dinamicamente com malloc, verificar NULL e liberar com free.",
+            "Manipular strings com strlen, strcpy e strcmp respeitando o terminador nulo.",
+            "Abrir, ler, escrever e fechar arquivos com FILE, fopen, fprintf, fgets e fclose.",
+          ],
+        walkthrough: [
+          ["int *valores = malloc(3 * sizeof(int));", "Reserva espaço para três inteiros e guarda o endereço inicial no ponteiro valores."],
+          ["if (valores == NULL) { ... }", "Verifica se a alocação falhou; usar um ponteiro nulo causaria segfault."],
+          ["free(valores);", "Devolve ao sistema a memória reservada. Depois disso o ponteiro não deve ser lido nem liberado de novo."],
+          ["fprintf(arquivo, \"Nota: %d\\n\", ...);", "Escreve texto formatado no arquivo aberto, do mesmo jeito que printf faz na tela."],
+        ],
+        tryIt: {
+          prompt: "Aloque um array de 3 inteiros com malloc(3 * sizeof(int)), verifique se o ponteiro é NULL, atribua 10 a valores[0], imprima o valor e libere com free.",
+          starter: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    // aloque, verifique, atribua 10, imprima e libere\n    return 0;\n}\n",
+          solution: "#include <stdio.h>\n#include <stdlib.h>\n\nint main(void) {\n    int *valores = malloc(3 * sizeof(int));\n    if (valores == NULL) {\n        return 1;\n    }\n    valores[0] = 10;\n    printf(\"%d\\n\", valores[0]);\n    free(valores);\n    return 0;\n}",
+          checks: [
+            has("Aloca 3 inteiros com malloc", /malloc\s*\(\s*3\s*\*\s*sizeof\s*\(\s*int\s*\)\s*\)/),
+            has("Verifica se o ponteiro é NULL", /(?:valores\s*==\s*NULL|!\s*valores)/),
+            has("Atribui 10 a valores[0]", /valores\s*\[\s*0\s*\]\s*=\s*10/),
+            has("Libera com free", /free\s*\(\s*valores\s*\)/),
+          ],
+        },
+        mistakes: [
+            "Não verificar se malloc retornou NULL: em ambiente sem memória, desreferenciar o ponteiro encerra o programa abruptamente.",
+            "Esquecer o terminador nulo ao montar uma string manualmente: funções como printf e strlen continuam lendo até encontrar \\0 em memória inválida.",
+            "Usar fgets sem conferir o retorno: quando o arquivo termina ou falha, o buffer não é atualizado e o código pode processar dados antigos.",
+          ],
+        summary: [
+            "malloc reserva memória no heap; verifique NULL, inicialize e sempre chame free uma única vez.",
+            "Strings em C terminam em \\0; use funções com limite e evite gets.",
+            "fopen, fprintf, fgets e fclose manipulam arquivos; verifique o retorno de cada operação.",
+            "Erros de memória são silenciosos; AddressSanitizer e Valgrind ajudam a encontrá-los.",
+          ],
+      },
+    ),
+    lesson(
+      "modulos-makefile",
+      "Pré-processador, módulos e Makefile",
+      8,
+      "Separar código em cabeçalhos e fontes, usar guardas de inclusão e automatizar a compilação com Makefile.",
+      [
+        ["Pré-processador", "#include insere o conteúdo de outro arquivo antes da compilação. #define cria macros, #ifndef/#define/#endif formam guardas de inclusão que impedem incluir o mesmo cabeçalho duas vezes. Prefira funções inline ou const a macros complexas, porque macros não respeitam tipos nem escopo."],
+        ["Cabeçalhos e módulos", "Coloque declarações (protótipos de funções, structs e constantes) em arquivos .h e as implementações em .c correspondentes. O arquivo .c faz #include do seu .h. Quem usa o módulo inclui apenas o cabeçalho, mantendo o encapsulamento e facilitando testes."],
+        ["Compilação separada", "gcc -c arquivo.c -o arquivo.o compila sem ligar; depois gcc main.o pessoa.o -o programa junta os objetos em um executável. A opção -Wall -Wextra ativa avisos úteis e -g inclui símbolos para depuração. Recompile apenas os arquivos alterados acelera projetos grandes."],
+        ["Makefile", "make automatiza a compilação a partir de regras com alvo, dependências e receita. Variáveis como CC e CFLAGS evitam repetição, e alvos como clean removem arquivos gerados. Use make para recompilar somente o necessário e integre o Makefile ao fluxo de testes."],
+        ["Em palavras simples: manual e oficina", "O arquivo .h é o índice de um manual: diz o que existe e qual a assinatura, mas não traz a receita completa. O arquivo .c é o capítulo com a receita. O Makefile é o gerente da oficina: olha o que mudou e só recompila as peças afetadas."],
+      ],
+      "// pessoa.h\n#ifndef PESSOA_H\n#define PESSOA_H\n\ntypedef struct {\n    char nome[50];\n    int idade;\n} Pessoa;\n\nint pessoa_maior_idade(const Pessoa *p);\n\n#endif\n\n// pessoa.c\n#include \"pessoa.h\"\n\nint pessoa_maior_idade(const Pessoa *p) {\n    return p->idade >= 18;\n}\n\n// Makefile\n// CC = gcc\n// CFLAGS = -Wall -Wextra -g\n// programa: main.o pessoa.o\n// \t$(CC) $(CFLAGS) main.o pessoa.o -o programa\n// %.o: %.c\n// \t$(CC) $(CFLAGS) -c $< -o $@\n// clean:\n// \trm -f *.o programa",
+      "Sempre use guardas de inclusão em arquivos .h e compile com -Wall -Wextra. A maioria dos avisos aponta bugs reais de tipos ou variáveis não inicializadas.",
+      [{"title":"14 – Programação em Linguagem C – Estrutura de Repetição While","channel":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=zZ98f-wMirc"}],
+      {
+        objectives: [
+            "Usar #include, #define e guardas de inclusão em cabeçalhos.",
+            "Separar declarações em .h e implementações em .c e compilar objetos separadamente.",
+            "Escrever um Makefile com variáveis, regras e alvo clean.",
+          ],
+        walkthrough: [
+          ["#ifndef PESSOA_H", "Verifica se a macro PESSOA_H ainda não foi definida. Se já foi, todo o conteúdo até #endif é ignorado."],
+          ["#define PESSOA_H", "Define a macro que serve como marca de que este cabeçalho já foi processado nesta compilação."],
+          ["typedef struct { char nome[50]; int idade; } Pessoa;", "Declara um tipo Pessoa com um nome e uma idade, exposto aos arquivos que incluírem o cabeçalho."],
+          ["#include \"pessoa.h\"", "No arquivo .c, inclui o próprio cabeçalho entre aspas para localizar o arquivo na pasta do projeto."],
+        ],
+        tryIt: {
+          prompt: "Escreva o início de um cabeçalho pessoa.h com guarda de inclusão (#ifndef PESSOA_H e #define PESSOA_H), o protótipo int idade(void); e o #endif final.",
+          starter: "// escreva o cabeçalho pessoa.h com guarda de inclusão e o protótipo\n",
+          solution: "#ifndef PESSOA_H\n#define PESSOA_H\n\nint idade(void);\n\n#endif",
+          checks: [
+            has("Abre a guarda com #ifndef PESSOA_H", /#ifndef\s+PESSOA_H/),
+            has("Define PESSOA_H", /#define\s+PESSOA_H/),
+            has("Declara o protótipo int idade(void);", /int\s+idade\s*\(\s*void\s*\)\s*;/),
+            has("Fecha a guarda com #endif", /#endif/),
+          ],
+        },
+        mistakes: [
+            "Omitir a guarda de inclusão em um .h: incluir o mesmo cabeçalho por caminhos diferentes gera redefinições e erro de compilação.",
+            "Definir funções completas dentro de um .h incluído por vários .c: isso duplica símbolos e causa erro no linkeditor. Deixe só protótipos e implemente no .c.",
+            "Usar tabs errados nas receitas do Makefile: a linha do comando precisa começar com tabulação, não espaços.",
+          ],
+        summary: [
+            "O pré-processador inclui arquivos e define macros; guardas #ifndef/#define/#endif evitam inclusão dupla.",
+            "Cabeçalhos .h expõem declarações e arquivos .c guardam implementações.",
+            "gcc -c compila objetos e o linkeditor junta tudo no executável; -Wall e -Wextra ajudam a encontrar erros.",
+            "Makefiles automatizam a compilação incremental com alvos, dependências e variáveis.",
+          ],
+      },
+    ),
   ],
   exercises: [
     choice(

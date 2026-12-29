@@ -20,7 +20,7 @@ export function Tracks() {
           <p className="eyebrow">Trilhas</p>
           <h1>Escolha o próximo caminho.</h1>
           <p className="page-lead">
-            13 trilhas, 3 aulas completas e 20 exercícios em cada, com prática de código dentro das aulas e um laboratório livre na trilha. Você pode começar por qualquer uma — a ordem sugerida dentro de cada trilha introduz os conceitos antes de pedir prática.
+            13 trilhas, 5 aulas completas e 20 exercícios em cada, com prática de código dentro das aulas e um laboratório livre na trilha. Você pode começar por qualquer uma — a ordem sugerida dentro de cada trilha introduz os conceitos antes de pedir prática.
           </p>
         </div>
       </header>

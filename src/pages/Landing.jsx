@@ -181,7 +181,7 @@ export function Landing({ pendingPath = '/painel', requireAuth = false }) {
               <p className="eyebrow">Catálogo</p>
               <h2 id="catalog-title">Treze trilhas. Uma base sólida.</h2>
               <p className="section-lead">
-                Cada trilha tem 3 aulas completas, 20 exercícios, um laboratório de prática e uma ordem pensada para quem está começando. Escolha por objetivo ou percorra todas para comparar as linguagens.
+                Cada trilha tem 5 aulas completas, 20 exercícios, um laboratório de prática e uma ordem pensada para quem está começando. Escolha por objetivo ou percorra todas para comparar as linguagens.
               </p>
             </div>
             <div className="catalog-columns">

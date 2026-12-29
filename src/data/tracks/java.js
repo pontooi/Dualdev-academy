@@ -198,6 +198,108 @@ export default track({
         ],
       },
     ),
+    lesson(
+      "colecoes-generics-lambdas",
+      "Coleções, generics e lambdas",
+      9,
+      "Usar ArrayList e HashMap, entender generics e passar comportamento com lambdas.",
+      [
+        ["Listas e mapas", "ArrayList é uma lista redimensionável que guarda elementos em ordem e oferece add, get, set, remove, size e contains. HashMap guarda pares chave-valor e busca um valor pela chave com put, get, containsKey e getOrDefault. As duas classes ficam em java.util."],
+        ["Generics", "A sintaxe ArrayList<String> diz que a lista só aceita textos. Generics levam essa informação para o compilador, que recusa tipos errados antes de o programa rodar e elimina a necessidade de casts manuais na leitura dos dados."],
+        ["Lambdas e interfaces funcionais", "Uma lambda como n -> n * 2 é uma forma curta de implementar uma interface funcional com um único método abstrato. Consumer, Predicate e Function aparecem em forEach, removeIf e computeIfAbsent. O corpo pode ser uma expressão ou um bloco entre chaves."],
+        ["Em palavras simples: caixas etiquetadas e receitas curtas", "Pense em ArrayList como uma fila de caixas numeradas e em HashMap como um armário com etiquetas: você procura pelo nome da etiqueta, não pela posição. Generics são as etiquetas que dizem o tipo de conteúdo permitido em cada caixa. Uma lambda é uma receita curta entregue na hora para um método executar."],
+        ["Sintaxe passo a passo", "Declare List<String> nomes = new ArrayList<>(); e adicione com nomes.add(\"Ana\"). Crie um mapa com Map<String, Integer> estoque = new HashMap<>(); e registre estoque.put(\"caneta\", 3). Para percorrer use nomes.forEach(nome -> System.out.println(nome)); e filtre com nomes.removeIf(nome -> nome.isBlank())."],
+      ],
+      "import java.util.ArrayList;\nimport java.util.HashMap;\nimport java.util.List;\nimport java.util.Map;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<String> nomes = new ArrayList<>();\n        nomes.add(\"Ana\");\n        nomes.add(\"Bia\");\n        nomes.forEach(nome -> System.out.println(nome));\n\n        Map<String, Integer> estoque = new HashMap<>();\n        estoque.put(\"caneta\", 3);\n        estoque.put(\"caderno\", 5);\n        System.out.println(estoque.getOrDefault(\"caneta\", 0));\n    }\n}",
+      "Programe para a interface List ou Map e instancie com ArrayList ou HashMap. Assim você troca a implementação sem reescrever o resto do código.",
+      [{"title":"Curso de Java 46: Orientação a Objetos – Interface e herança","channel":"Loiane Groner","url":"https://www.youtube.com/watch?v=h-R4mWzmRKc"}],
+      {
+        objectives: [
+            "Declarar, preencher e percorrer ArrayList e HashMap com os métodos usuais.",
+            "Explicar como generics garantem segurança de tipos em tempo de compilação.",
+            "Escrever lambdas e usá-las em forEach e removeIf.",
+          ],
+        walkthrough: [
+          ["List<String> nomes = new ArrayList<>();", "Declara uma variável do tipo interface List que aponta para uma instância de ArrayList. O tipo String indica que a lista só aceita textos."],
+          ["nomes.add(\"Ana\");", "Insere o texto no fim da lista. Diferente de um array fixo, a lista cresce conforme a necessidade."],
+          ["nomes.forEach(nome -> System.out.println(nome));", "O forEach recebe uma lambda que executa para cada elemento. O parâmetro nome é inferido como String."],
+          ["estoque.getOrDefault(\"caneta\", 0);", "Busca o valor associado à chave e devolve zero quando a chave ainda não existe, evitando um valor nulo inesperado."],
+        ],
+        tryIt: {
+          prompt: "Crie uma ArrayList<String> chamada frutas, adicione \"Uva\" e depois \"Maçã\" e por fim imprima cada fruta com forEach e uma lambda.",
+          starter: "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        // crie a lista, adicione as frutas e use forEach\n    }\n}\n",
+          solution: "import java.util.ArrayList;\n\npublic class Main {\n    public static void main(String[] args) {\n        ArrayList<String> frutas = new ArrayList<>();\n        frutas.add(\"Uva\");\n        frutas.add(\"Maçã\");\n        frutas.forEach(fruta -> System.out.println(fruta));\n    }\n}",
+          checks: [
+            has("Cria ArrayList<String>", /new\s+ArrayList\s*<>\s*\(\s*\)/),
+            has("Adiciona Uva e depois Maçã", /\.add\s*\(\s*"Uva"\s*\)[\s\S]*\.add\s*\(\s*"Maçã"\s*\)/),
+            has("Percorre com forEach e lambda", /\.forEach\s*\(\s*\w+\s*->\s*System\.out\.println\s*\(\s*\w+\s*\)\s*\)/),
+          ],
+        },
+        mistakes: [
+            "Usar ArrayList<int> e esperar que compile: generics não aceitam tipos primitivos. Use Integer ou Double, que são as versões empacotadas.",
+            "Chamar remove dentro de um for-each na mesma lista: a iteração quebra com ConcurrentModificationException. Use removeIf ou o Iterator.",
+            "Esquecer import java.util.*: sem o import o compilador não reconhece ArrayList nem HashMap.",
+          ],
+        summary: [
+            "ArrayList é uma lista redimensionável; HashMap associa chaves a valores com busca rápida.",
+            "Generics, como List<String>, verificam o tipo em tempo de compilação e dispensam casts.",
+            "Lambdas x -> expressao implementam interfaces funcionais e combinam com forEach e removeIf.",
+            "Programe para interfaces (List, Map) e instancie classes concretas (ArrayList, HashMap).",
+          ],
+      },
+    ),
+    lesson(
+      "streams-arquivos-threads",
+      "Streams, arquivos e threads",
+      9,
+      "Processar coleções com Stream, ler arquivos com java.nio.file e executar tarefas em threads.",
+      [
+        ["Stream API", "Uma Stream é um fluxo de dados que permite encadear operações declarativas. filter mantém itens que satisfazem um predicado, map transforma cada item, sorted ordena e collect ou toList junta o resultado. Operações intermediárias são preguiçosas e só rodam quando uma operação terminal como forEach ou count é chamada."],
+        ["Lendo e gravando arquivos", "A classe Files, do pacote java.nio.file, lê texto com readString e linhas com readAllLines, e grava com writeString. Paths.get constrói o caminho. Para arquivos grandes use BufferedReader com try-with-resources, que fecha o recurso automaticamente."],
+        ["Threads e tarefas", "Thread representa uma linha de execução. Uma tarefa pode ser escrita com um Runnable ou expressão lambda e entregue a um ExecutorService, que reaproveita threads em um pool. Use Future para aguardar o resultado; em aplicações reais prefira não criar threads manualmente a cada operação."],
+        ["Em palavras simples: esteira e caixa de correio", "Uma Stream é uma esteira de fábrica: cada estação faz uma tarefa pequena (filtrar, transformar, ordenar) e o produto só sai no final. Files é a caixa de correio do disco: você entrega texto ou retira linhas. Threads são atendentes trabalhando em paralelo; o ExecutorService é o gerente que distribui as tarefas entre eles."],
+        ["Sintaxe passo a passo", "Para filtrar uma lista escreva List<Integer> pares = numeros.stream().filter(n -> n % 2 == 0).toList();. Para ler um arquivo use String texto = Files.readString(Path.of(\"notas.txt\")); e para gravar Files.writeString(Path.of(\"saida.txt\"), texto);. Em um ExecutorService envie tarefas com pool.submit(() -> System.out.println(\"ok\")); e encerre com pool.shutdown()."],
+      ],
+      "import java.nio.file.Files;\nimport java.nio.file.Path;\nimport java.util.List;\nimport java.util.concurrent.ExecutorService;\nimport java.util.concurrent.Executors;\n\npublic class Main {\n    public static void main(String[] args) throws Exception {\n        List<Integer> numeros = List.of(1, 2, 3, 4, 5, 6);\n        List<Integer> pares = numeros.stream()\n            .filter(n -> n % 2 == 0)\n            .map(n -> n * 10)\n            .toList();\n        System.out.println(pares);\n\n        Path arquivo = Path.of(\"notas.txt\");\n        Files.writeString(arquivo, \"Java\");\n        System.out.println(Files.readString(arquivo));\n\n        ExecutorService pool = Executors.newSingleThreadExecutor();\n        pool.submit(() -> System.out.println(\"Tarefa em thread\"));\n        pool.shutdown();\n    }\n}",
+      "Streams não alteram a coleção original: elas produzem uma nova sequência. Para arquivos e conexões, prefira try-with-resources para garantir o fechamento.",
+      [{"title":"O que são Classes e Objetos","channel":"Bóson Treinamentos","url":"https://www.youtube.com/watch?v=w5wg4qlRnOk"}],
+      {
+        objectives: [
+            "Encadear filter, map e toList em uma Stream para transformar coleções.",
+            "Ler e gravar arquivos de texto usando java.nio.file.Files.",
+            "Executar tarefas assíncronas com ExecutorService e encerrar o pool corretamente.",
+          ],
+        walkthrough: [
+          ["numeros.stream().filter(n -> n % 2 == 0)", "Abre uma Stream sobre a lista e mantém apenas os números pares. O predicado é uma lambda que devolve true para os pares."],
+          [".map(n -> n * 10).toList();", "Transforma cada par restante multiplicando por dez e coleta tudo em uma nova lista. O toList é a operação terminal que dispara o processamento."],
+          ["Files.writeString(arquivo, \"Java\");", "Grava o texto no arquivo indicado, criando-o se não existir. A chamada lança IOException, por isso o main declara throws Exception."],
+          ["pool.submit(() -> System.out.println(\"Tarefa em thread\"));", "Entrega uma tarefa ao executor, que a executa em uma thread do pool. O shutdown avisa que nenhuma nova tarefa será aceita."],
+        ],
+        tryIt: {
+          prompt: "Dada a lista List<Integer> nums = List.of(1, 2, 3, 4);, use Stream para filtrar os pares, multiplicar cada um por 10 e imprimir a lista resultante.",
+          starter: "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> nums = List.of(1, 2, 3, 4);\n        // use a Stream para filtrar, transformar e imprimir\n    }\n}\n",
+          solution: "import java.util.List;\n\npublic class Main {\n    public static void main(String[] args) {\n        List<Integer> nums = List.of(1, 2, 3, 4);\n        List<Integer> pares = nums.stream()\n            .filter(n -> n % 2 == 0)\n            .map(n -> n * 10)\n            .toList();\n        System.out.println(pares);\n    }\n}",
+          checks: [
+            has("Cria a lista nums com 1, 2, 3 e 4", /List<Integer>\s+nums\s*=\s*List\.of\s*\(\s*1\s*,\s*2\s*,\s*3\s*,\s*4\s*\)/),
+            has("Abre a Stream com nums.stream()", /nums\.stream\s*\(\s*\)/),
+            has("Filtra pares com filter", /\.filter\s*\(\s*n\s*->\s*n\s*%\s*2\s*==\s*0\s*\)/),
+            has("Multiplica por 10 com map", /\.map\s*\(\s*n\s*->\s*n\s*\*\s*10\s*\)/),
+            has("Imprime o resultado com System.out.println", /System\.out\.println\s*\(\s*pares\s*\)\s*;/),
+          ],
+        },
+        mistakes: [
+            "Reutilizar uma Stream depois de uma operação terminal: streams são de uso único e lançam IllegalStateException se forem percorridas de novo.",
+            "Esquecer de fechar o ExecutorService com shutdown: threads não daemon continuam vivas e impedem o programa de terminar.",
+            "Ler um arquivo que não existe sem tratar IOException: o programa termina com exceção; capture e mostre uma mensagem clara.",
+          ],
+        summary: [
+            "Streams encadeiam filter, map, sorted e toList de forma declarativa e preguiçosa.",
+            "Files.readString e Files.writeString leem e gravam arquivos de texto de forma simples.",
+            "ExecutorService gerencia um pool de threads; envie tarefas com submit e encerre com shutdown.",
+            "Operações de arquivo e rede lançam exceções verificadas que precisam ser tratadas ou declaradas.",
+          ],
+      },
+    ),
   ],
   exercises: [
     choice(

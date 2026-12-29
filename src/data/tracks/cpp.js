@@ -198,6 +198,106 @@ export default track({
         ],
       },
     ),
+    lesson(
+      "heranca-templates",
+      "Herança, polimorfismo e templates",
+      9,
+      "Especializar classes com herança virtual e escrever funções e classes genéricas com templates.",
+      [
+        ["Herança e polimorfismo", "Uma classe derivada declara class Filha : public Base e pode sobrescrever métodos marcados como virtual na base usando override. Um método virtual puro (= 0) torna a classe abstrata. Chame o destrutor virtual na base para que a destruição via ponteiro Base libere a parte derivada corretamente."],
+        ["Ponteiros e referências polimórficas", "Um ponteiro ou referência para Base pode apontar para um objeto Filha. O despacho dinâmico escolhe a implementação correta em tempo de execução quando o método é virtual. Prefira smart pointers como std::unique_ptr<Base> para gerenciar o tempo de vida e evitar vazamentos."],
+        ["Templates", "template <typename T> permite escrever funções e classes paramétricas que funcionam com vários tipos. O compilador instancia uma versão específica para cada tipo usado. Exija apenas as operações realmente necessárias (como comparação ou impressão) e deixe o erro claro para quem usa o template."],
+        ["Composição e interfaces", "Nem toda reutilização pede herança. Prefira composição quando a relação não for “é um”: guardar outro objeto como membro deixa o código mais simples e testável. Em C++ moderno, um conceito ou template pequeno pode substituir uma hierarquia inteira quando o comportamento é genérico."],
+        ["Em palavras simples: plano de família e formulários genéricos", "Herança é uma especialização: toda Cachorro é um Animal, então pode ser usado onde se espera Animal. Polimorfismo é chamar o mesmo comando “falar” e cada animal responder do seu jeito. Templates são formulários em branco: você preenche o tipo e o compilador cria a versão pronta."],
+      ],
+      "#include <iostream>\n#include <memory>\n#include <string>\n\nclass Animal {\npublic:\n    virtual ~Animal() = default;\n    virtual std::string som() const = 0;\n};\n\nclass Cachorro : public Animal {\npublic:\n    std::string som() const override {\n        return \"Au au\";\n    }\n};\n\ntemplate <typename T>\nT maior(T a, T b) {\n    return a > b ? a : b;\n}\n\nint main() {\n    std::unique_ptr<Animal> animal = std::make_unique<Cachorro>();\n    std::cout << animal->som() << '\\n';\n    std::cout << maior(3, 7) << '\\n';\n    return 0;\n}",
+      "Sempre declare o destrutor virtual quando uma classe base tiver métodos virtuais; sem isso, apagar pelo ponteiro base tem comportamento indefinido.",
+      [{"title":"Programação Orientada a Objetos C++ – classes, public, private, métodos","channel":"daves tecnologia","url":"https://www.youtube.com/watch?v=o1V4kD5o5rw"}],
+      {
+        objectives: [
+            "Usar virtual, override e métodos puros para implementar polimorfismo.",
+            "Gerenciar objetos polimórficos com std::unique_ptr e destrutor virtual.",
+            "Escrever funções e classes genéricas com templates.",
+          ],
+        walkthrough: [
+          ["virtual ~Animal() = default;", "Garante que o destrutor correto da classe derivada seja chamado quando o objeto é deletado por um ponteiro para Animal."],
+          ["virtual std::string som() const = 0;", "Declara um método virtual puro, tornando Animal abstrata e obrigando subclasses a implementar o som."],
+          ["class Cachorro : public Animal { ... override }", "Herda publicamente de Animal e sobrescreve som com override para que o compilador confira a assinatura."],
+          ["template <typename T> T maior(T a, T b)", "Função genérica que será instanciada para int, double ou qualquer tipo que suporte o operador >."],
+        ],
+        tryIt: {
+          prompt: "Escreva uma função template maior<T> que recebe dois valores T e devolve o maior usando o operador ternário com >.",
+          starter: "// escreva o template da função maior\n",
+          solution: "template <typename T>\nT maior(T a, T b) {\n    return a > b ? a : b;\n}",
+          checks: [
+            has("Declara template<typename T>", /template\s*<\s*typename\s+T\s*>/),
+            has("Assinatura T maior(T a, T b)", /T\s+maior\s*\(\s*T\s+a\s*,\s*T\s+b\s*\)/),
+            has("Retorna o maior com operador ternário", /return\s+a\s*>\s*b\s*\?\s*a\s*:\s*b\s*;/),
+          ],
+        },
+        mistakes: [
+            "Omitir virtual no destrutor da base: deletar um objeto derivado por Animal* deixa de executar o destrutor da derivada e causa vazamento.",
+            "Usar herança quando os tipos não têm relação “é um”: isso cria hierarquias frágeis; avalie composição.",
+            "Sobrescrever sem override: um erro de assinatura cria uma nova função em vez de sobrescrever e o polimorfismo silenciosamente não funciona.",
+          ],
+        summary: [
+            "virtual habilita despacho dinâmico; override confere assinaturas; = 0 cria métodos puros.",
+            "Destrutor virtual é obrigatório em classes base usadas polimorficamente.",
+            "unique_ptr<Base> gerencia objetos derivados com segurança.",
+            "Templates geram código específico para cada tipo e devem exigir só as operações necessárias.",
+          ],
+      },
+    ),
+    lesson(
+      "excecoes-lambdas-concorrencia",
+      "Exceções, lambdas e concorrência",
+      9,
+      "Tratar erros com exceções, usar lambdas com captura e executar tarefas em paralelo com a biblioteca padrão.",
+      [
+        ["Exceções", "Use throw std::runtime_error(\"mensagem\") para sinalizar falhas e try/catch para tratá-las. Capture por referência constante (const std::exception&) para preservar o polimorfismo e evitar cópias. Exceções não devem ser usadas para fluxo normal, e destrutores não devem lançar exceções."],
+        ["Lambdas", "Uma lambda começa com [] entre colchetes de captura, seguida dos parâmetros e do corpo: [](int n) { return n * 2; }. A captura [x] copia variáveis locais, [&x] captura por referência e [=] ou [&] captura tudo. Prefira capturas explícitas para deixar dependências visíveis."],
+        ["Threads e async", "std::thread executa uma função em outra thread e exige join ou detach antes de ser destruída. std::async combina com std::future para obter o resultado depois. Compartilhar dados entre threads exige sincronização, como std::mutex e std::lock_guard, para evitar corridas de dados."],
+        ["Move e boas práticas", "std::move transfere recursos de um objeto temporário ou que não será mais usado, evitando cópias caras. Continue usando RAII, constness e referências const& em parâmetros para código seguro e eficiente."],
+        ["Em palavras simples: aviso e equipe", "Lançar uma exceção é disparar o alarme: quem estava no entorno decide como tratar. Uma lambda é uma tarefa curta anotada na hora. Uma thread é um colega trabalhando em paralelo; o mutex é a chave da sala para que dois não alterem o mesmo quadro ao mesmo tempo."],
+      ],
+      "#include <exception>\n#include <iostream>\n#include <mutex>\n#include <stdexcept>\n#include <thread>\n#include <vector>\n\nint main() {\n    auto dobrar = [](int n) { return n * 2; };\n    std::cout << dobrar(21) << '\\n';\n\n    try {\n        int divisor = 0;\n        if (divisor == 0) throw std::runtime_error(\"divisão por zero\");\n        std::cout << 10 / divisor << '\\n';\n    } catch (const std::exception& erro) {\n        std::cerr << \"Erro: \" << erro.what() << '\\n';\n    }\n\n    int total = 0;\n    std::mutex trava;\n    std::vector<std::thread> threads;\n    for (int i = 0; i < 4; i++) {\n        threads.emplace_back([&total, &trava]() {\n            std::lock_guard<std::mutex> lock(trava);\n            total++;\n        });\n    }\n    for (auto& t : threads) t.join();\n    std::cout << total << '\\n';\n}",
+      "Capture por valor sempre que a lambda sobreviver ao escopo da função. Capturas por referência em threads que continuam após o fim do bloco criam referências pendentes.",
+      [{"title":"Entenda Ponteiros Inteligentes em C++ (Smart Pointers)","channel":"Terminal Root","url":"https://www.youtube.com/watch?v=7NF3kuaJdL8"}],
+      {
+        objectives: [
+            "Lançar e capturar exceções da biblioteca padrão de forma segura.",
+            "Escrever lambdas com capturas explícitas e usá-las em algoritmos.",
+            "Criar threads, aguardar com join e proteger dados compartilhados com mutex.",
+          ],
+        walkthrough: [
+          ["auto dobrar = [](int n) { return n * 2; };", "Cria uma lambda sem captura e guarda em uma variável com tipo inferido pelo compilador."],
+          ["throw std::runtime_error(\"divisão por zero\");", "Interrompe o fluxo normal e procura o catch mais próximo que trate std::exception ou esta exceção específica."],
+          ["std::lock_guard<std::mutex> lock(trava);", "Trava o mutex ao entrar no escopo e destrava automaticamente na saída, mesmo se ocorrer exceção."],
+          ["for (auto& t : threads) t.join();", "Aguarda cada thread terminar antes de ler o total e antes de os objetos thread serem destruídos."],
+        ],
+        tryIt: {
+          prompt: "Crie uma lambda dobrar que recebe int n e devolve n * 2, imprima dobrar(21) com std::cout e um \\n no final.",
+          starter: "#include <iostream>\n\nint main() {\n    // crie a lambda dobrar e imprima dobrar(21)\n    return 0;\n}\n",
+          solution: "#include <iostream>\n\nint main() {\n    auto dobrar = [](int n) {\n        return n * 2;\n    };\n    std::cout << dobrar(21) << '\\n';\n    return 0;\n}",
+          checks: [
+            has("Declara auto dobrar com lambda que recebe int n", /auto\s+dobrar\s*=\s*\[\s*\]\s*\(\s*int\s+n\s*\)/),
+            has("Retorna n * 2", /return\s+n\s*\*\s*2\s*;/),
+            has("Imprime dobrar(21) com std::cout", /std::cout\s*<<\s*dobrar\s*\(\s*21\s*\)/),
+          ],
+        },
+        mistakes: [
+            "Esquecer join ou detach em uma std::thread: o destrutor chama std::terminate e o programa aborta.",
+            "Acessar dados compartilhados sem mutex: duas threads alterando o mesmo inteiro podem perder atualizações e gerar comportamento indefinido.",
+            "Capturar por referência algo que já saiu de escopo em uma lambda assíncrona: a lambda lê memória inválida e o resultado é imprevisível.",
+          ],
+        summary: [
+            "throw e try/catch lidam com erros; capture exceções por const& e nunca deixe sair de destrutores.",
+            "Lambdas usam [] para captura e podem ser guardadas em auto para algoritmos e callbacks.",
+            "std::thread exige join ou detach; mutex e lock_guard protegem dados compartilhados.",
+            "std::move e RAII evitam cópias e vazamentos em código moderno.",
+          ],
+      },
+    ),
   ],
   exercises: [
     choice(

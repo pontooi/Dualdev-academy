@@ -198,6 +198,106 @@ export default track({
         ],
       },
     ),
+    lesson(
+      "grid-posicionamento",
+      "CSS Grid e posicionamento",
+      9,
+      "Montar layouts bidimensionais com Grid e controlar camadas e posições com position e z-index.",
+      [
+        ["Grid básico", "display: grid ativa o layout em duas dimensões. grid-template-columns define as colunas, grid-template-rows as linhas e gap o espaço entre células. A unidade fr distribui o espaço disponível proporcionalmente, e repeat(3, 1fr) cria três colunas iguais."],
+        ["Grid responsivo", "repeat(auto-fit, minmax(200px, 1fr)) cria o máximo de colunas que cabem com pelo menos 200px cada; quando a tela estreita, os itens descem de linha automaticamente. minmax define o mínimo e o máximo de cada faixa."],
+        ["Posicionamento", "position: relative mantém o elemento no fluxo e cria uma referência para filhos absolutos. position: absolute posiciona em relação ao ancestral posicionado mais próximo; fixed fica preso à janela; sticky gruda ao rolar. use top, right, bottom e left para deslocar."],
+        ["Camadas e empilhamento", "z-index só funciona em elementos posicionados ou que criam contexto de empilhamento, como transform, opacity menor que 1 ou isolation: isolate. Evite números altos aleatórios: defina uma escala pequena e documente quem cobre quem."],
+        ["Em palavras simples: tabuleiro e cartazes", "Grid é um tabuleiro: você escolhe quantas casas por linha e coluna antes de posicionar as peças. position é a forma de colar um cartaz na parede, fixar numa janela ou deixar preso na rolagem. z-index diz qual cartaz fica por cima quando dois se sobrepõem."],
+      ],
+      ".galeria {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}\n\n.cartao {\n  position: relative;\n  padding: 16px;\n  border: 1px solid #ddd;\n}\n\n.selo {\n  position: absolute;\n  top: 8px;\n  right: 8px;\n  z-index: 1;\n}\n\n.aviso {\n  position: sticky;\n  top: 0;\n  z-index: 2;\n}",
+      "Escolha uma ferramenta por vez: Grid para o layout geral bidimensional, Flexbox para alinhar itens em uma linha ou coluna e position apenas para sobreposições pontuais.",
+      [{"title":"Primeiros passos com Flexbox CSS","channel":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=YeGn9nGies0"}],
+      {
+        objectives: [
+            "Criar grade responsiva com display grid, repeat e minmax.",
+            "Diferenciar position relative, absolute, fixed e sticky.",
+            "Controlar sobreposição de elementos com z-index e contexto de empilhamento.",
+          ],
+        walkthrough: [
+          ["display: grid;", "Transforma o contêiner em uma grade. Os filhos passam a ocupar células definidas pelas colunas e linhas."],
+          ["grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));", "Cria tantas colunas quantas couberem, cada uma com no mínimo 200px e no máximo o espaço igualmente dividido."],
+          ["gap: 16px;", "Adiciona espaçamento entre linhas e colunas sem precisar de margens individuais nos itens."],
+          ["position: absolute; top: 8px; right: 8px;", "Retira o elemento do fluxo e o posiciona em relação ao ancestral posicionado mais próximo; aqui ele vai para o canto superior direito."],
+        ],
+        tryIt: {
+          prompt: "Crie a regra .galeria com display grid, grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) e gap de 16px.",
+          starter: ".galeria {\n  /* complete o layout em grade */\n}\n",
+          solution: ".galeria {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}",
+          checks: [
+            has("Usa display grid", /display\s*:\s*grid/),
+            has("Define colunas com repeat auto-fit e minmax", /grid-template-columns\s*:\s*repeat\s*\(\s*auto-fit\s*,\s*minmax\s*\(\s*200px\s*,\s*1fr\s*\)\s*\)/),
+            has("Define gap de 16px", /gap\s*:\s*16px/),
+          ],
+        },
+        mistakes: [
+            "Usar z-index em elementos com position static: sem posicionamento ou contexto de empilhamento, o z-index é ignorado.",
+            "Definir posições em pixels para todo o layout: em telas menores os elementos se sobrepõem ou vazam; prefira unidades relativas e Grid/Flexbox.",
+            "Esquecer que position absolute remove o elemento do fluxo: os vizinhos ocupam o espaço deixado e podem se sobrepor ao conteúdo.",
+          ],
+        summary: [
+            "Grid organiza o layout em linhas e colunas com fr, repeat e gap.",
+            "minmax com auto-fit cria grades responsivas sem media queries.",
+            "position controla fluxo e fixação: relative, absolute, fixed e sticky.",
+            "z-index exige contexto de empilhamento e deve seguir uma escala planejada.",
+          ],
+      },
+    ),
+    lesson(
+      "animacoes-acessiveis",
+      "Transições, animações e movimento acessível",
+      8,
+      "Criar transições e animações leves respeitando foco visível e preferências de movimento.",
+      [
+        ["Transições", "transition permite animar mudanças de propriedades entre estados. Indique a propriedade, a duração e a curva de aceleração: transition: transform 0.2s ease. Prefira transform e opacity a top, left ou width, porque essas últimas forçam recálculo de layout."],
+        ["Keyframes", "A regra @keyframes descreve os quadros de uma animação de 0% a 100%. Apropriedade animation aplica nome, duração, iteração e direção. Use animações curtas e discretas para dar feedback; evite elementos que piscam sem parar e distraem o usuário."],
+        ["Movimento e acessibilidade", "Algumas pessoas sentem tontura ou náusea com animações. A media query prefers-reduced-motion: reduce permite desligar ou encurtar transições para quem sinalizou essa preferência no sistema. Sempre mantenha o estado de foco visível com :focus-visible."],
+        ["Estados e feedback", "Hover é apenas um dos estados: :focus-visible atende teclado, :active indica clique e :disabled mostra indisponibilidade. Nunca comunique informação só por cor; combine cor com texto, ícone ou contorno para atender daltonismo."],
+        ["Em palavras simples: porta que abre devagar", "Uma transição é como uma porta com mola: em vez de abrir de repente, ela se move suavemente até o estado final. prefers-reduced-motion é a placa de “abrir devagar” para quem precisa de menos estímulo. O foco visível é a luz que mostra onde você está, mesmo sem usar o mouse."],
+      ],
+      ".botao {\n  padding: 12px 20px;\n  border: 2px solid #1f4fd1;\n  border-radius: 8px;\n  background: #fff;\n  transition: transform 0.2s ease, background-color 0.2s ease;\n}\n\n.botao:hover {\n  transform: translateY(-2px);\n  background: #eef3ff;\n}\n\n.botao:focus-visible {\n  outline: 3px solid #1f4fd1;\n  outline-offset: 2px;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .botao {\n    transition: none;\n  }\n}",
+      "Anime apenas transform e opacity sempre que possível; são propriedades baratas para o compositor e mantêm a interface fluida em celulares.",
+      [{"title":"Representando Cores com CSS3","channel":"Curso em Vídeo","url":"https://www.youtube.com/watch?v=uKjKnztS3cY"}],
+      {
+        objectives: [
+            "Aplicar transições com duração e curva adequadas em interações.",
+            "Escrever animações com @keyframes e usá-las com moderação.",
+            "Respeitar prefers-reduced-motion e garantir foco visível.",
+          ],
+        walkthrough: [
+          ["transition: transform 0.2s ease;", "Faz qualquer mudança na propriedade transform acontecer suavemente ao longo de 0,2 segundo."],
+          [".botao:hover { transform: translateY(-2px); }", "Quando o ponteiro passa sobre o botão, ele sobe levemente; a transição anima essa mudança em vez de saltar."],
+          [".botao:focus-visible { outline: 3px solid ...; }", "Mostra um contorno apenas para foco de teclado, garantindo que quem navega sem mouse veja onde está."],
+          ["@media (prefers-reduced-motion: reduce)", "Detecta a preferência do sistema por menos movimento e desliga a transição, mantendo a funcionalidade do botão."],
+        ],
+        tryIt: {
+          prompt: "Crie a regra .botao com transition: transform 0.2s ease, o estado .botao:hover com transform: scale(1.05) e desligue a transição dentro de @media (prefers-reduced-motion: reduce).",
+          starter: ".botao {\n  /* complete a transição e os estados */\n}\n",
+          solution: ".botao {\n  transition: transform 0.2s ease;\n}\n\n.botao:hover {\n  transform: scale(1.05);\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .botao {\n    transition: none;\n  }\n}",
+          checks: [
+            has("Aplica transition em transform", /\.botao\s*\{[^}]*transition\s*:\s*transform\s+0\.2s/),
+            has("No hover usa transform scale", /\.botao:hover\s*\{[^}]*transform\s*:\s*scale\s*\(\s*1\.05\s*\)/),
+            has("Respeita prefers-reduced-motion", /@media\s*\(\s*prefers-reduced-motion\s*:\s*reduce\s*\)/),
+          ],
+        },
+        mistakes: [
+            "Animar width, height ou top em elementos frequentes: isso dispara recálculo de layout a cada quadro e deixa a página travada.",
+            "Remover o outline de foco com outline: none sem oferecer alternativa: usuários de teclado perdem a referência de onde estão.",
+            "Ignorar prefers-reduced-motion: animações repetitivas podem causar desconforto real em pessoas com sensibilidade a movimento.",
+          ],
+        summary: [
+            "transition anima mudanças entre estados e deve usar transform e opacity.",
+            "@keyframes define animações e animation aplica duração, repetição e direção.",
+            "prefers-reduced-motion permite reduzir ou desligar movimento.",
+            "Mantenha foco visível com :focus-visible e não dependa só de cor para informar.",
+          ],
+      },
+    ),
   ],
   exercises: [
     choice(

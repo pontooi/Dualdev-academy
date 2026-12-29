@@ -39,7 +39,7 @@ let exerciseCount = 0;
 for (const track of tracksToCheck) {
   assert(track.name && track.monogram && track.description && track.starter, `${track.id}: metadados incompletos`);
   assert(Array.isArray(track.practice) && track.practice.length >= 3 && track.practice.every((item) => typeof item === 'string' && item.trim().length >= 12), `${track.id}: esperadas ao menos 3 ideias de prática`);
-  assert(track.lessons.length === 3, `${track.id}: esperadas 3 aulas, encontradas ${track.lessons.length}`);
+  assert(track.lessons.length === 5, `${track.id}: esperadas 5 aulas, encontradas ${track.lessons.length}`);
   assert(track.exercises.length === 20, `${track.id}: esperados 20 exercícios, encontrados ${track.exercises.length}`);
 
   const localIds = new Set();
@@ -110,7 +110,7 @@ for (const track of tracksToCheck) {
 }
 
 if (!onlyTrack) {
-  assert(lessonCount === 39, `Esperadas 39 aulas, encontradas ${lessonCount}`);
+  assert(lessonCount === 65, `Esperadas 65 aulas, encontradas ${lessonCount}`);
   assert(exerciseCount === 260, `Esperados 260 exercícios, encontrados ${exerciseCount}`);
 
   const snippetIds = new Set();

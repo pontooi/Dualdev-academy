@@ -1,6 +1,6 @@
 # DualDev Academy
 
-Plataforma em português para aprender programação direto no navegador: 13 trilhas guiadas, 39 aulas, 130 exercícios com correção automática e execução de código, playground com execução em todas as linguagens, gamificação, snippets, privacidade pensada para a LGPD e acessibilidade (VLibras, controle de fonte, navegação por teclado e autocomplete estilo VS Code).
+Plataforma em português para aprender programação direto no navegador: 13 trilhas guiadas, 65 aulas, 260 exercícios com correção automática e execução de código, playground com execução em todas as linguagens, gamificação, snippets, privacidade pensada para a LGPD e acessibilidade (VLibras, controle de fonte, navegação por teclado e autocomplete estilo VS Code).
 
 Não há backend: login, progresso, preferências e telemetria ficam no `localStorage` do próprio navegador. A única saída de dados é opcional: ao clicar em **Executar** nas linguagens com execução remota, o código é enviado ao serviço público Wandbox.
 
@@ -21,7 +21,7 @@ npm run build
 npm run preview    # http://localhost:4173
 ```
 
-Para validar o conteúdo (13 trilhas, 39 aulas, 130 exercícios, links de vídeo, critérios de correção):
+Para validar o conteúdo (13 trilhas, 65 aulas, 260 exercícios, links de vídeo, critérios de correção):
 
 ```bash
 npm run check
@@ -41,7 +41,7 @@ O login usa o Google Identity Services no navegador. A credencial (JWT) é decod
 
 ## O que tem pronto
 
-- **13 trilhas**: Java, Python, JavaScript, HTML5, CSS3, GitHub, SQL, Node.js, React, PHP, C, C++ e C#. Cada uma com 3 aulas, 10 exercícios (5 de múltipla escolha e 5 de código) e links de vídeos externos do YouTube; as aulas e exercícios também comparam diferenças entre linguagens (por exemplo, C# com Java, C++ e Python).
+- **13 trilhas**: Java, Python, JavaScript, HTML5, CSS3, GitHub, SQL, Node.js, React, PHP, C, C++ e C#. Cada uma com 5 aulas e 20 exercícios (10 de múltipla escolha e 10 de código) e links de vídeos externos do YouTube; as aulas e exercícios também comparam diferenças entre linguagens (por exemplo, C# com Java, C++ e Python).
 - **Aulas guiadas**: texto explicativo, exemplo de código com sintaxe colorida e botão de copiar, dica prática e vídeos opcionais.
 - **Correção automática + execução**: exercícios de código avaliam critérios objetivos com expressões regulares e mostram o que passou/falhou; após 2 tentativas (ou um acerto) há solução de referência. Não é um compilador. O botão **Executar código** roda o código de verdade (no navegador ou via Wandbox) e mostra a saída antes de você verificar.
 - **Playground com execução em todas as linguagens**: editor com autocomplete e rascunho salvo por linguagem.

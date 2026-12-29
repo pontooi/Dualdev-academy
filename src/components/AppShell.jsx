@@ -10,7 +10,11 @@ export function BrandMark({ size = 'md' }) {
     <span className={`brand-mark brand-mark-${size}`} aria-hidden="true">
       <svg viewBox="0 0 32 32" width="100%" height="100%" focusable="false">
         <rect width="32" height="32" rx="8" fill="currentColor" />
-        <path d="M12.2 8.5 7.4 23.5h3.4l4.8-15h-3.4Zm9.2 0-4.8 15h3.4l4.8-15h-3.4Z" fill="var(--brand-slash, var(--accent-bright))" />
+        <g fill="none" stroke="var(--brand-slash, var(--accent-bright))" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12 11 6 16l6 5" />
+          <path d="M18.5 9.5l-5 13" />
+          <path d="M20 11l6 5-6 5" />
+        </g>
       </svg>
     </span>
   );
